@@ -6,7 +6,7 @@ arquivos**, empacotado (minificado) num único `.html`. Este README explica como
 se encaixa, o que o app já faz hoje, e como retomar o desenvolvimento numa conversa nova
 com o Claude caso esta aqui não possa mais continuar.
 
-**Versão atual:** v2026.12.04-540
+**Versão atual:** v2026.12.04-542
 
 > **Nota:** o código-fonte (`app-sheets-source.tsx`) foi reconstruído na v457 a partir da v431 + todas as mudanças feitas depois, e conferido contra o `index.html` da v457. A seção "Mudanças desde a v431" abaixo é o histórico dessas mudanças.
 
@@ -702,6 +702,8 @@ padrão dos outros) e seguir adicionando ou ajustando funcionalidades.
 - **Logo da AGF (v538):** logo oficial (brasão, PNG transparente) no lugar do texto provisório — menu lateral, tela de login/carregamento e PDFs quando a AGF está aberta.
 - **Juros de banco nas contas (v539):** juros avulsos (lançados em Juros pagos, sem boleto — cheque especial, rotativo) passam a ser despesa no Dashboard Geral (linha clicável com a lista), no Relatório pro Contador (tela e PDF), na evolução mensal e na faixa do limite de faturamento. Juros dentro de boleto já estavam no valor do boleto pago. Não entra no Dashboard por Viagens.
 - **Explicação de como é calculado (v540):** caixa "Como esses valores são calculados" (abre/fecha) no Dashboard Viagens, Dashboard Geral e Relatório mensal; texto também no fim dos PDFs do Relatório mensal (resumido, detalhado e comparativo). Dashboards não têm PDF.
+- **PDF do Dashboard Geral (v541):** botão "Gerar PDF" no Dashboard Geral: cartões do período, evolução mensal dos últimos 6 meses, detalhamento, a lista da linha que estiver aberta e o texto "Como este relatório foi calculado".
+- **Gerar boleto dos abastecimentos (v542):** em Abastecimentos, cada posto ganha o botão "Gerar boleto dos N sem boleto" (pede vencimento e nota(s) fiscal(is) com data). Cria o boleto com o total e marca cada abastecimento com o id do boleto (linha verde, ✔). Filtro "Só os sem boleto". Se o boleto for apagado, os abastecimentos voltam a ficar sem boleto. Abastecimentos avulsos ganharam a coluna I (boletoId) na planilha.
 - **Financeiro Pessoal — alerta de vencimento hoje (v470):** lançamentos não pagos/recebidos que vencem hoje aparecem no sininho (👛, amarelo); os já vencidos continuam no alerta vermelho de antes. Tocar abre o Financeiro Pessoal filtrado em hoje/pendentes.
 - **Boletos:** várias notas fiscais (cada uma com sua data) no mesmo lançamento (coluna `notasExtrasJSON`, ranges `A..U`); relatório de boletos com totais que seguem os filtros; contas de consumo/impostos (convênio) geram linha digitável de 48 dígitos pro banco aceitar; modal de código de barras não corta no iPad.
 - **Viagens:** campo Seguro (coluna `seguro`, ranges `A..AC`) e novo arranjo de campos do Financeiro; excluir viagem; viagens da mesma data ordenadas por KM (maior KM primeiro na lista; relatório mensal segue KM crescente).
