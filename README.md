@@ -6,7 +6,7 @@ arquivos**, empacotado (minificado) num único `.html`. Este README explica como
 se encaixa, o que o app já faz hoje, e como retomar o desenvolvimento numa conversa nova
 com o Claude caso esta aqui não possa mais continuar.
 
-**Versão atual:** v2026.12.02-535
+**Versão atual:** v2026.12.04-540
 
 > **Nota:** o código-fonte (`app-sheets-source.tsx`) foi reconstruído na v457 a partir da v431 + todas as mudanças feitas depois, e conferido contra o `index.html` da v457. A seção "Mudanças desde a v431" abaixo é o histórico dessas mudanças.
 
@@ -697,6 +697,11 @@ padrão dos outros) e seguir adicionando ou ajustando funcionalidades.
 - **Mostra o erro em vez de tela branca (v533):** se algo quebrar ao abrir, aparece uma tela com o motivo do erro e botão "Tentar de novo" (para diagnóstico).
 - **Correção da tela em branco (v534):** erro de ordem de declaração em `vencimentoEfetivo` (usado nos boletos pagos do Dashboard Geral) derrubava a tela quando havia boleto pago no mês. A função foi movida para fora do App.
 - **Faixa de alerta do limite de faturamento (v535):** faixa fixa no topo, piscando, quando o líquido do mês atual (mesma conta do Dashboard Geral) chega ao percentual de aviso do limite (padrão 250 mil e 80%); vermelha ao ultrapassar. Configurável em Configurações > Limite de faturamento (por empresa). Só lê dados, não altera lançamentos.
+- **Comissões por motorista no relatório pro contador (v536):** tabela (motorista, viagens, total de comissão) por mês ou período, na tela e no PDF completo, e botão "PDF das comissões por motorista" só com essa lista. Base: comissão gerada pelas viagens do período (mesma da linha Comissões).
+- **Explicação das contas no PDF do contador (v537):** no fim do PDF completo, texto "Como este relatório foi calculado". Rótulo do total abastecido na tela ficou "informativo: combustível já pago via boletos dos postos".
+- **Logo da AGF (v538):** logo oficial (brasão, PNG transparente) no lugar do texto provisório — menu lateral, tela de login/carregamento e PDFs quando a AGF está aberta.
+- **Juros de banco nas contas (v539):** juros avulsos (lançados em Juros pagos, sem boleto — cheque especial, rotativo) passam a ser despesa no Dashboard Geral (linha clicável com a lista), no Relatório pro Contador (tela e PDF), na evolução mensal e na faixa do limite de faturamento. Juros dentro de boleto já estavam no valor do boleto pago. Não entra no Dashboard por Viagens.
+- **Explicação de como é calculado (v540):** caixa "Como esses valores são calculados" (abre/fecha) no Dashboard Viagens, Dashboard Geral e Relatório mensal; texto também no fim dos PDFs do Relatório mensal (resumido, detalhado e comparativo). Dashboards não têm PDF.
 - **Financeiro Pessoal — alerta de vencimento hoje (v470):** lançamentos não pagos/recebidos que vencem hoje aparecem no sininho (👛, amarelo); os já vencidos continuam no alerta vermelho de antes. Tocar abre o Financeiro Pessoal filtrado em hoje/pendentes.
 - **Boletos:** várias notas fiscais (cada uma com sua data) no mesmo lançamento (coluna `notasExtrasJSON`, ranges `A..U`); relatório de boletos com totais que seguem os filtros; contas de consumo/impostos (convênio) geram linha digitável de 48 dígitos pro banco aceitar; modal de código de barras não corta no iPad.
 - **Viagens:** campo Seguro (coluna `seguro`, ranges `A..AC`) e novo arranjo de campos do Financeiro; excluir viagem; viagens da mesma data ordenadas por KM (maior KM primeiro na lista; relatório mensal segue KM crescente).
