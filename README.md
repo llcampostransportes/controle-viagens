@@ -6,7 +6,7 @@ arquivos**, empacotado (minificado) num único `.html`. Este README explica como
 se encaixa, o que o app já faz hoje, e como retomar o desenvolvimento numa conversa nova
 com o Claude caso esta aqui não possa mais continuar.
 
-**Versão atual:** v2026.12.04-542
+**Versão atual:** v2026.12.04-544
 
 > **Nota:** o código-fonte (`app-sheets-source.tsx`) foi reconstruído na v457 a partir da v431 + todas as mudanças feitas depois, e conferido contra o `index.html` da v457. A seção "Mudanças desde a v431" abaixo é o histórico dessas mudanças.
 
@@ -704,6 +704,8 @@ padrão dos outros) e seguir adicionando ou ajustando funcionalidades.
 - **Explicação de como é calculado (v540):** caixa "Como esses valores são calculados" (abre/fecha) no Dashboard Viagens, Dashboard Geral e Relatório mensal; texto também no fim dos PDFs do Relatório mensal (resumido, detalhado e comparativo). Dashboards não têm PDF.
 - **PDF do Dashboard Geral (v541):** botão "Gerar PDF" no Dashboard Geral: cartões do período, evolução mensal dos últimos 6 meses, detalhamento, a lista da linha que estiver aberta e o texto "Como este relatório foi calculado".
 - **Gerar boleto dos abastecimentos (v542):** em Abastecimentos, cada posto ganha o botão "Gerar boleto dos N sem boleto" (pede vencimento e nota(s) fiscal(is) com data). Cria o boleto com o total e marca cada abastecimento com o id do boleto (linha verde, ✔). Filtro "Só os sem boleto". Se o boleto for apagado, os abastecimentos voltam a ficar sem boleto. Abastecimentos avulsos ganharam a coluna I (boletoId) na planilha.
+- **Controle de saldo (v543):** Configurações → "Empresas com controle de saldo" (lista de nomes, guardada no Config, chave `empresasControleSaldo`). Nas viagens dessas empresas aparece "Previsão do saldo" (coluna AF `previsaoSaldo` em Viagens; preenchida à mão, sem cálculo automático). No 🔔 Alertas aparece "saldos na data de conferir se caiu" quando previsão <= hoje, saldo > 0 e "Data pagamento do saldo" vazia.
+- **Filtro por empresa em "A receber"/"Recebido" (v544):** no cartão (lista que abre ao clicar) há um seletor "Todas as empresas"; a lista, o total e o PDF seguem a empresa escolhida (`receberEmpresaFiltro`, `pendingList`/`receivedList` filtradas a partir de `pendingListTodas`/`receivedListTodas`).
 - **Financeiro Pessoal — alerta de vencimento hoje (v470):** lançamentos não pagos/recebidos que vencem hoje aparecem no sininho (👛, amarelo); os já vencidos continuam no alerta vermelho de antes. Tocar abre o Financeiro Pessoal filtrado em hoje/pendentes.
 - **Boletos:** várias notas fiscais (cada uma com sua data) no mesmo lançamento (coluna `notasExtrasJSON`, ranges `A..U`); relatório de boletos com totais que seguem os filtros; contas de consumo/impostos (convênio) geram linha digitável de 48 dígitos pro banco aceitar; modal de código de barras não corta no iPad.
 - **Viagens:** campo Seguro (coluna `seguro`, ranges `A..AC`) e novo arranjo de campos do Financeiro; excluir viagem; viagens da mesma data ordenadas por KM (maior KM primeiro na lista; relatório mensal segue KM crescente).
